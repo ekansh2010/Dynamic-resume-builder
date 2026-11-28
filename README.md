@@ -1,179 +1,104 @@
-# 📄 Dynamic Resume Builder
-
 <div align="center">
 
-### Build Professional Resumes in Real-Time
+# 📝 Dynamic Resume Builder
 
-A modern and interactive Resume Builder application that allows users to dynamically create, preview, and manage professional resumes with real-time updates and local storage support.
+### Create your professional resume in real time
 
-<br/>
+*Type on the left, watch your resume build itself on the right. No sign-up, no install, and your progress is saved automatically.*
 
-<img width="1743" height="1328" alt="Screenshot 2026-05-14 151952" src="https://github.com/user-attachments/assets/1124c856-69fb-439b-9f6b-59fa81dce853" />
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)
 
-
-<br/>
-
-![HTML](https://img.shields.io/badge/HTML5-Structure-E34F26?style=for-the-badge\&logo=html5)
-![CSS](https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge\&logo=css3)
-![JavaScript](https://img.shields.io/badge/JavaScript-Dynamic-F7DF1E?style=for-the-badge\&logo=javascript)
-![Responsive](https://img.shields.io/badge/UI-Responsive-00C853?style=for-the-badge)
+<img src="image.png" alt="Dynamic Resume Builder" width="820" />
 
 </div>
 
 ---
 
-# ✨ Overview
+## ✨ Features
 
-Dynamic Resume Builder is a modern frontend application designed to help users create professional resumes through an intuitive and interactive interface.
-
-The application provides real-time preview functionality, dynamic form management, and local storage persistence, allowing users to seamlessly build and edit resumes without losing their progress.
-
-Built using core web technologies, this project demonstrates practical frontend development concepts including DOM manipulation, event handling, form validation, and responsive UI design.
-
----
-
-# 🚀 Features
-
-## 📝 Real-Time Resume Preview
-
-Instantly visualize resume changes while editing user information.
+* ⚡ **Live preview** – Name, email, phone and summary appear on the resume as you type
+* 🔤 **Profile badge** – Your initial is shown in the header circle automatically
+* 🧩 **Skills** – Add as many skills as you like; they show up as tags on the resume
+* 💼 **Experience** – Add each job with company, role and duration
+* 💾 **Auto-save** – Everything is stored in your browser (`localStorage`) and restored when you come back
+* ✅ **Validation** – Friendly prompts when a required field is missing
+* 📱 **Responsive** – The form and preview stack on smaller screens
 
 ---
 
-## ➕ Dynamic Skills & Experience Management
+## 🛠️ Tech Stack
 
-Add multiple skills and work experiences dynamically using JavaScript DOM manipulation.
-
----
-
-## 💾 Local Storage Persistence
-
-Resume data is automatically saved using `localStorage`, allowing users to continue editing later.
+* **HTML5** – Form and resume layout
+* **CSS3** – Gradient header, cards and responsive grid
+* **JavaScript (Vanilla JS)** – Live preview, dynamic lists and saving
 
 ---
 
-## ✅ Form Validation
+## 📁 Project Structure
 
-Prevents empty required fields and ensures proper data entry.
-
----
-
-## 🎨 Modern Responsive UI
-
-Glassmorphism-inspired modern interface optimized for desktop and mobile devices.
-
----
-
-# 🛠️ Tech Stack
-
-<div align="center">
-
-| Frontend   | Styling           | Features            | Storage         |
-| ---------- | ----------------- | ------------------- | --------------- |
-| HTML5      | CSS3              | DOM Manipulation    | localStorage    |
-| JavaScript | Responsive Design | Real-Time Rendering | Browser Storage |
-
-</div>
-
----
-
-# 🖥️ Core Functionalities
-
-```text id="nqqzbn"
-User Input
-     ↓
-Dynamic Form Handling
-     ↓
-DOM Manipulation
-     ↓
-Real-Time Resume Preview
-     ↓
-Data Persistence using localStorage
+```
+Dynamic-resume-builder/
+│── index.html     # Form and resume preview
+│── style.css      # Styling and responsive layout
+│── script.js      # Live preview, skills, experience, localStorage
+│── image.png      # Screenshot
+│── README.md
 ```
 
 ---
 
-# 📂 Project Structure
+## 🚀 Key Functionalities
 
-```text id="8wz7mg"
-Dynamic-Resume-Builder
-│
-├── index.html
-├── style.css
-├── script.js
-├── README.md
-└── assets
+### ⚡ Real-time preview
+
+* One `updatePreview()` function keeps every field in sync with the resume
+* Placeholder text is shown until you fill a field in
+
+### 🧩 Dynamic sections
+
+* Skills and experience are kept in arrays and re-rendered whenever you add one
+* Empty entries are rejected with a clear message
+
+### 💾 Persistence
+
+* Every change is saved to `localStorage`
+* On page load, your saved resume is restored automatically
+
+---
+
+## ⚙️ How to Run
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/ekansh2010/Dynamic-resume-builder.git
 ```
 
----
+2. Open the project folder:
 
-# ⚙️ Installation & Setup
-
-## Clone Repository
-
-```bash id="3q02eo"
-git clone https://github.com/your-username/dynamic-resume-builder.git
+```bash
+cd Dynamic-resume-builder
 ```
 
----
+3. Run the project:
 
-## Navigate to Project Directory
-
-```bash id="l9v1m4"
-cd dynamic-resume-builder
-```
+* Simply open `index.html` in your browser
 
 ---
 
-## Run Application
+## 🔮 Future Improvements
 
-Open:
-
-```text id="7zw6lo"
-index.html
-```
-
-inside your browser.
+* Download the resume as a PDF
+* Multiple templates and colour themes
+* Education and projects sections
 
 ---
 
-# 🌟 Learning Outcomes
+## 👤 Author
 
-This project demonstrates:
+**Ekansh Singh**
 
-* 📄 Dynamic Resume Generation
-* ⚡ DOM Manipulation
-* 🧠 JavaScript Event Handling
-* 💾 Browser localStorage
-* 🎨 Responsive UI Design
-* 📝 Form Validation
-* 🔄 Real-Time Data Rendering
-
----
-
-# 🚀 Future Enhancements
-
-* 📥 Resume PDF Export
-* 🎨 Multiple Resume Templates
-* 🌙 Dark / Light Mode
-* 🖼️ Profile Photo Upload
-* 📊 Skill Proficiency Indicators
-* ☁️ Cloud Database Integration
-
----
-
-# 💡 Inspiration
-
-The project was designed to simulate a real-world resume generation platform while strengthening frontend development concepts through interactive UI experiences and dynamic rendering techniques.
-
----
-
-<div align="center">
-
-## 👨‍💻 Developed By
-
-### Ekansh Singh
-
-<br/>
-
-</div>
+* GitHub: [@ekansh2010](https://github.com/ekansh2010)
+* LinkedIn: [ekansh-singh](https://www.linkedin.com/in/ekansh-singh-005887289/)

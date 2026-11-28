@@ -7,22 +7,18 @@ const previewName = document.getElementById("previewName");
 const previewEmail = document.getElementById("previewEmail");
 const previewPhone = document.getElementById("previewPhone");
 const previewSummary = document.getElementById("previewSummary");
-
 const profileCircle = document.getElementById("profileCircle");
 
-const addSkillBtn = document.getElementById("addSkillBtn");
 const skillInput = document.getElementById("skillInput");
-
-const skillsList = document.getElementById("skillsList");
+const addSkillBtn = document.getElementById("addSkillBtn");
+const skillsContainer = document.getElementById("skillsContainer");
 const previewSkills = document.getElementById("previewSkills");
-
-const addExperienceBtn = document.getElementById("addExperienceBtn");
 
 const companyInput = document.getElementById("company");
 const roleInput = document.getElementById("role");
 const durationInput = document.getElementById("duration");
-
-const experienceList = document.getElementById("experienceList");
+const addExperienceBtn = document.getElementById("addExperienceBtn");
+const experienceContainer = document.getElementById("experienceContainer");
 const previewExperience = document.getElementById("previewExperience");
 
 let skills = [];
@@ -30,36 +26,26 @@ let experiences = [];
 
 /* LIVE PREVIEW */
 
-nameInput.addEventListener("input", () => {
+function updatePreview(){
+
     previewName.textContent = nameInput.value || "Your Name";
+    previewEmail.textContent = emailInput.value || "example@email.com";
+    previewPhone.textContent = phoneInput.value || "+00 00000 00000";
+
+    previewSummary.textContent =
+        summaryInput.value ||
+        "Your professional summary will appear here.";
 
     profileCircle.textContent =
         nameInput.value.charAt(0).toUpperCase() || "E";
 
     saveData();
-});
+}
 
-emailInput.addEventListener("input", () => {
-    previewEmail.textContent =
-        emailInput.value || "example@email.com";
-
-    saveData();
-});
-
-phoneInput.addEventListener("input", () => {
-    previewPhone.textContent =
-        phoneInput.value || "+00 00000 00000";
-
-    saveData();
-});
-
-summaryInput.addEventListener("input", () => {
-    previewSummary.textContent =
-        summaryInput.value ||
-        "Your professional summary will appear here.";
-
-    saveData();
-});
+nameInput.addEventListener("input", updatePreview);
+emailInput.addEventListener("input", updatePreview);
+phoneInput.addEventListener("input", updatePreview);
+summaryInput.addEventListener("input", updatePreview);
 
 /* ADD SKILLS */
 
@@ -83,19 +69,19 @@ addSkillBtn.addEventListener("click", () => {
 
 function renderSkills(){
 
-    skillsList.innerHTML = "";
+    skillsContainer.innerHTML = "";
     previewSkills.innerHTML = "";
 
     skills.forEach(skill => {
 
-        const skillTag = document.createElement("span");
-        skillTag.classList.add("skill-tag");
-        skillTag.textContent = skill;
+        const skillChip = document.createElement("span");
+        skillChip.classList.add("skill-chip");
+        skillChip.textContent = skill;
 
-        skillsList.appendChild(skillTag);
+        skillsContainer.appendChild(skillChip);
 
         const previewTag = document.createElement("span");
-        previewTag.classList.add("preview-skill");
+        previewTag.classList.add("preview-tag");
         previewTag.textContent = skill;
 
         previewSkills.appendChild(previewTag);
@@ -115,13 +101,13 @@ addExperienceBtn.addEventListener("click", () => {
         return;
     }
 
-    const expObj = {
+    const experience = {
         company,
         role,
         duration
     };
 
-    experiences.push(expObj);
+    experiences.push(experience);
 
     renderExperience();
 
@@ -134,39 +120,40 @@ addExperienceBtn.addEventListener("click", () => {
 
 function renderExperience(){
 
-    experienceList.innerHTML = "";
+    experienceContainer.innerHTML = "";
     previewExperience.innerHTML = "";
 
     experiences.forEach(exp => {
 
-        const expCard = document.createElement("div");
-        expCard.classList.add("exp-card");
+        const expBox = document.createElement("div");
+        expBox.classList.add("exp-box");
 
-        expCard.innerHTML = `
-            <h4>${exp.role}</h4>
+        expBox.innerHTML = `
+            <h3>${exp.role}</h3>
             <p>${exp.company}</p>
             <small>${exp.duration}</small>
         `;
 
-        experienceList.appendChild(expCard);
+        experienceContainer.appendChild(expBox);
 
-        const previewExp = document.createElement("div");
-        previewExp.classList.add("preview-exp");
+        const previewBox = document.createElement("div");
+        previewBox.classList.add("preview-exp-box");
 
-        previewExp.innerHTML = `
-            <h4>${exp.role}</h4>
+        previewBox.innerHTML = `
+            <h3>${exp.role}</h3>
             <p>${exp.company}</p>
             <small>${exp.duration}</small>
         `;
 
-        previewExperience.appendChild(previewExp);
+        previewExperience.appendChild(previewBox);
     });
 }
 
 /* FORM VALIDATION */
 
-document.getElementById("resumeForm")
-.addEventListener("submit", function(e){
+const resumeForm = document.getElementById("resumeForm");
+
+resumeForm.addEventListener("submit", (e) => {
 
     e.preventDefault();
 
@@ -205,8 +192,9 @@ function saveData(){
 
 function loadData(){
 
-    const savedData =
-        JSON.parse(localStorage.getItem("resumeData"));
+    const savedData = JSON.parse(
+        localStorage.getItem("resumeData")
+    );
 
     if(savedData){
 
@@ -218,24 +206,7 @@ function loadData(){
         skills = savedData.skills || [];
         experiences = savedData.experiences || [];
 
-        previewName.textContent =
-            savedData.name || "Your Name";
-
-        previewEmail.textContent =
-            savedData.email || "example@email.com";
-
-        previewPhone.textContent =
-            savedData.phone || "+00 00000 00000";
-
-        previewSummary.textContent =
-            savedData.summary ||
-            "Your professional summary will appear here.";
-
-        profileCircle.textContent =
-            savedData.name
-            ? savedData.name.charAt(0).toUpperCase()
-            : "E";
-
+        updatePreview();
         renderSkills();
         renderExperience();
     }
