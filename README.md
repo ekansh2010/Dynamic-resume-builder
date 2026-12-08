@@ -1,6 +1,6 @@
-# Résumé Builder
+# Resume Builder
 
-A résumé editor that runs entirely in the browser: plain HTML, CSS and JavaScript, with no build step and no backend.
+A resume editor that runs entirely in the browser: plain HTML, CSS and JavaScript, with no build step and no backend.
 
 - **Structured editor**: personal details, summary, experience, education, projects, achievements & certifications, and skills. Add, edit, reorder and delete any entry, and reorder whole sections (for example, Education first if you're a student).
 - **Bold emphasis**: wrap words in `**double asterisks**` in a bullet or the summary to bold them.
