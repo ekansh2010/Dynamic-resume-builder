@@ -3,145 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dynamic Resume Builder</title>
+  <meta name="description" content="Build a clean, one-page résumé in your browser with a live A4 preview and PDF export.">
+  <title>Résumé Builder</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2937'/%3E%3Cpath d='M10 9h12M10 14h12M10 19h8' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <div class="main-container">
-
-    <!-- LEFT SIDE -->
-
-    <div class="form-panel">
-
-      <div class="heading">
-        <h1>Resume Builder</h1>
-        <p>Create your professional resume in real time</p>
-      </div>
-
-      <form id="resumeForm">
-
-        <div class="input-group">
-          <label>Full Name</label>
-          <input type="text" id="name" placeholder="Enter your full name">
-        </div>
-
-        <div class="row">
-
-          <div class="input-group">
-            <label>Email</label>
-            <input type="email" id="email" placeholder="Enter your email">
-          </div>
-
-          <div class="input-group">
-            <label>Phone</label>
-            <input type="text" id="phone" placeholder="Enter phone number">
-          </div>
-
-        </div>
-
-        <div class="input-group">
-          <label>Professional Summary</label>
-          <textarea id="summary" rows="4" placeholder="Write about yourself"></textarea>
-        </div>
-
-        <!-- Skills -->
-
-        <div class="section-box">
-
-          <div class="section-title">
-            <h2>Skills</h2>
-          </div>
-
-          <div class="skill-add-box">
-            <input type="text" id="skillInput" placeholder="Add a skill">
-            <button type="button" id="addSkillBtn">Add</button>
-          </div>
-
-          <div id="skillsContainer"></div>
-
-        </div>
-
-        <!-- Experience -->
-
-        <div class="section-box">
-
-          <div class="section-title">
-            <h2>Experience</h2>
-          </div>
-
-          <input type="text" id="company" placeholder="Company Name">
-          <input type="text" id="role" placeholder="Job Role">
-          <input type="text" id="duration" placeholder="Duration">
-
-          <button type="button" class="experience-btn" id="addExperienceBtn">
-            Add Experience
-          </button>
-
-          <div id="experienceContainer"></div>
-
-        </div>
-
-        <button type="submit" class="save-btn">
-          Save Resume
-        </button>
-
-      </form>
-
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="logo" aria-hidden="true"></span>
+      <span>Résumé Builder</span>
+      <span class="save-state" id="saveState" aria-live="polite"></span>
     </div>
 
-
-    <!-- RIGHT SIDE -->
-
-    <div class="preview-panel">
-
-      <div class="resume-preview">
-
-        <div class="top-section">
-
-          <div class="profile-circle" id="profileCircle">
-            E
-          </div>
-
-          <div>
-            <h1 id="previewName">Your Name</h1>
-            <p id="previewEmail">example@email.com</p>
-            <p id="previewPhone">+00 00000 00000</p>
-          </div>
-
-        </div>
-
-
-        <div class="preview-block">
-          <h2>Profile</h2>
-          <p id="previewSummary">
-            Your professional summary will appear here.
-          </p>
-        </div>
-
-
-        <div class="preview-block">
-          <h2>Skills</h2>
-          <div class="preview-skills" id="previewSkills"></div>
-        </div>
-
-
-        <div class="preview-block">
-          <h2>Experience</h2>
-          <div id="previewExperience"></div>
-        </div>
-
-      </div>
-
+    <div class="topbar__tabs" role="tablist" aria-label="View">
+      <button type="button" role="tab" class="tab is-active" data-view="edit" aria-selected="true">Edit</button>
+      <button type="button" role="tab" class="tab" data-view="preview" aria-selected="false">Preview</button>
     </div>
 
-  </div>
+    <div class="topbar__actions">
+      <div class="menu">
+        <button type="button" class="btn btn--ghost" id="moreBtn" aria-haspopup="true" aria-expanded="false">More</button>
+        <div class="menu__list" id="moreMenu" role="menu" hidden>
+          <button type="button" role="menuitem" data-action="sample">Load example résumé</button>
+          <button type="button" role="menuitem" data-action="export">Export data (.json)</button>
+          <button type="button" role="menuitem" data-action="import">Import data (.json)</button>
+          <hr>
+          <button type="button" role="menuitem" data-action="reset" class="danger">Clear everything</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn--primary" data-action="pdf">Download PDF</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace" data-view="edit">
+    <section class="editor" aria-label="Editor">
+      <div class="editor__inner" id="editor">
+        <!-- Rendered by script.js -->
+      </div>
+    </section>
+
+    <section class="stage" aria-label="Preview">
+      <div class="stage__bar">
+        <div class="seg" role="radiogroup" aria-label="Template" id="templatePicker">
+          <button type="button" role="radio" data-template="classic">Classic</button>
+          <button type="button" role="radio" data-template="modern">Modern</button>
+          <button type="button" role="radio" data-template="compact">Compact</button>
+        </div>
+        <div class="swatches" role="radiogroup" aria-label="Accent colour" id="accentPicker"></div>
+      </div>
+      <div class="stage__scroll" id="stageScroll">
+        <div class="page-frame" id="pageFrame">
+          <article class="page" id="page"></article>
+        </div>
+        <p class="page-note" id="pageNote" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
-
 </body>
 </html>
-
